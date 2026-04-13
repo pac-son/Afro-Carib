@@ -1,26 +1,81 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  /* Colors */
+  --color-background: #fff8f5;
+  
+  /* Surface Hierarchy */
+  --color-surface-lowest: #ffffff;
+  --color-surface-low: #fff1ea;
+  --color-surface: #ffeade; /* DEFAULT surface */
+  --color-surface-high: #ffe3d2;
+  --color-surface-highest: #fbddca;
+  --color-surface-dim: #f2d4c2;
+  --color-surface-variant: #fbddca;
+
+  /* Brand Colors */
+  --color-primary: #39614e;
+  --color-primary-container: #517966;
+  --color-primary-foreground: #ffffff;
+
+  --color-secondary: #ffb702;
+  --color-secondary-foreground: #6b4b00;
+  --color-secondary-fixed: #ffdea9;
+
+  --color-tertiary: #973d00;
+  --color-tertiary-container: #be4f00;
+
+  /* Text Colors */
+  --color-on-background: #28180d;
+  --color-on-surface: #28180d;
+  
+  /* Utilities */
+  --color-outline-variant: rgba(223, 192, 183, 0.15);
+
+  /* Typography */
+  --font-display: var(--font-epilogue), sans-serif;
+  --font-body: var(--font-manrope), sans-serif;
+  --letter-spacing-display-tight: -0.02em;
+
+  /* Borders & Shadows */
+  --radius-md: 0.75rem;
+  --radius-xl: 1.5rem;
+  --shadow-ambient: 0 4px 24px 0 rgba(40, 24, 13, 0.06);
+
+  /* Gradients */
+  --background-image-hero-gradient: linear-gradient(135deg, #39614e 0%, #517966 100%);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+/* Base styles enforcing the "Editorial" feel */
+@layer base {
+  body {
+    background-color: var(--color-background);
+    color: var(--color-on-background);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+  }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    color: var(--color-on-background);
+  }
+
+  /* Remove default focus outlines to replace with custom primary borders in components */
+  input:focus, textarea:focus, select:focus {
+    outline: none;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Custom utilities based on DESIGN.md */
+@utility ghost-border {
+  border: 1px solid var(--color-outline-variant);
+}
+
+@utility ghost-border-b {
+  border-bottom: 1px solid var(--color-outline-variant);
+}
+
+@utility glass-panel {
+  background-color: color-mix(in srgb, var(--color-surface-low) 60%, transparent);
+  backdrop-filter: blur(12px);
 }
