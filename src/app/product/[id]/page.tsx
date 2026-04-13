@@ -19,7 +19,11 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
 
   const dbProduct = rows[0];
 
-  // Map the database row to our UI variables
+  const { rows: dbPairings } = await pool.query(
+    'SELECT * FROM products WHERE id != $1 ORDER BY RANDOM() LIMIT 4',
+    [productId]
+  );
+
   const product = {
     name: dbProduct.name,
     description: dbProduct.description,
@@ -165,10 +169,17 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
             </div>
             
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-               <ProductCard id="101" name="Zomi Palm Oil" description="Traditional Pressing" price={8.50} imageUrl="https://lh3.googleusercontent.com/aida-public/AB6AXuDETzrEf26nuz131BB89O-WZOZQj5GVoHC9VUZ7MJ7j4AvG3qvX3pntuDiigcQrb5mNRuzgJaIb9_3fO0lVS_yU1S9jHWLAndKoHraOLn_u2y14ZXc82ZtMzpWTiKhyRWm_xbDmHx8ECbaoToSTSKHXO1UXzHwmktv6mnQ0dWC5tTkY2nYpBC-d9GtjbWQCb1P1HnrRKjRhR4PdQud-S-qZqgxHJM2yr0w7qr4GENrI_v3aESz--7Xc9iEIH39yv8svWXN2P2UJ-UtK" />
-               <ProductCard id="102" name="Snack Mix (Nut & Coconut)" description="Roasted Selection" price={5.00} imageUrl="https://lh3.googleusercontent.com/aida-public/AB6AXuAPCJE5xcZs9Erqdz9dWdeqWouommwn5acEthOky2R1MZncPKNqQZvS3fR8xzXmYiX5DrdG54T1aogPJotEVjJeGpQCmDNWerkd0YI2N0ecRzs3WBmIgB90xfP3o1Qge-MoMOR2Tw7sMPlSHyujFWzS39kVm24iEwQkD5Jb8SNyNjKjvvqloK15j_cec6RhUC1A5PjtJKIyno-IX82qh5ajKEaZ7_NIaGPstfXSi__ay_MreeqHRJXaYCQ1Gym7xLzpImbX9Ej0azy2" />
-               <ProductCard id="103" name="Smoked Catfish Fillets" description="Wood-fired curing" price={12.00} imageUrl="https://lh3.googleusercontent.com/aida-public/AB6AXuBkSGeoGCZFsvFnkfeTLeNA33ouXNo1WiGo_fXJBw46a7BqfwT7D7D_e55TnDueZzqqvOHv-py7bHUkORT8L0K9hvWtATwxlsIkCyYX2CNKKR0CJrpMPtrUcVskuj-rC9GvsA-4_yUlJaQQUd-zFchDmrfDUQyMzTREWfAkg8JB2fhdx2jJq5jhW4Z1plNV8l6VigyKSSy0TXi_lb6AcO776N77VYdF0x6ZFeriZIAPvMFzarMt2CzRrSnf1B8zOaH6vaaGJCOquU-t" />
-               <ProductCard id="104" name="Fresh Ata Rodo (1lb)" description="Scotch Bonnet" price={3.50} imageUrl="https://lh3.googleusercontent.com/aida-public/AB6AXuCeC5LFmSbhqKiolNwn84Zi24pXn2LA0WsNAMyyOLL-vNtJezdgOHybvr8NSVB81wRSs0RuIZBJBXx-McjEJQ9q4d4nfzDbaw0xVlGBOqP-RbnlcWdqhqulIdctVHBxout-9dsO90O4taT2EQRudP52x32oUzfKnP-69lyokOcYNLij2ysrzkmOdbTeXZtMuCb_ZhoAbWeyFqZKAXm_XNuwfMX0FxHsQkv7ROeVO2V5sstQi5wBGcWMjq0AyAaeFdTJk2GP9pr_FdSX" />
+               {dbPairings.map((p) => (
+                 <ProductCard 
+                   key={p.id}
+                   id={p.id} 
+                   name={p.name} 
+                   description={p.description || "Curated Heritage Selection"} 
+                   price={parseFloat(p.price)} 
+                   imageUrl={p.main_image_url} 
+                   tag={p.tag_label ? { label: p.tag_label, type: p.tag_type as any } : null}
+                 />
+               ))}
             </div>
           </div>
 

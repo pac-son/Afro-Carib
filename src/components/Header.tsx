@@ -36,7 +36,7 @@ export default function Header() {
                   className={`font-body transition-colors duration-300 ${
                     isActive 
                       ? "text-primary border-b-2 border-primary font-bold pb-1"
-                      : "text-on-background/70 font-medium hover:text-primary pb-[6px]"
+                      : "text-on-background/70 font-medium hover:text-primary pb-1.5"
                   }`}
                 >
                   {link.name}
