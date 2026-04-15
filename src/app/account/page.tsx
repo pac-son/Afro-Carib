@@ -1,19 +1,13 @@
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import { currentUser } from "@clerk/nextjs/server";
-import { redirect } from "next/navigation";
+// Remove Clerk imports entirely
 
-export default async function AccountPage() {
-  // Fetch the authenticated user from Clerk
-  const user = await currentUser();
+// Change from async function to a standard function
+export default function AccountPage() {
   
-  // Failsafe redirect (middleware already handles this, but good practice)
-  if (!user) {
-    redirect('/sign-in');
-  }
-
-  // Dynamic greeting falling back to "Chef" if no first name is set
-  const firstName = user.firstName || "Chef";
+  // Hardcoded theme data
+  const firstName = "Kofi";
+  const fullName = "Kofi Mensah";
 
   // Mock Data for Recent Orders (To be replaced with NeonDB data)
   const recentOrders = [
@@ -121,7 +115,7 @@ export default async function AccountPage() {
               <h3 className="font-display font-bold text-xl mb-4">Saved Addresses</h3>
               <div className="bg-surface-lowest ghost-border p-6 rounded-2xl relative">
                 <span className="absolute top-4 right-4 bg-primary-container/10 text-primary-container text-[10px] font-black px-2 py-1 rounded uppercase tracking-wider">Default</span>
-                <p className="font-bold font-body mb-1">{user.fullName || "Kofi Mensah"}</p>
+                <p className="font-bold font-body mb-1">{fullName || "Kofi Mensah"}</p>
                 <p className="text-sm text-on-surface font-body leading-relaxed mb-6">
                   128 Heritage Way<br />
                   Osu, Accra, Ghana

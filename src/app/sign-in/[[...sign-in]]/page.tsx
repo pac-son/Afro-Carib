@@ -1,10 +1,8 @@
-import { SignIn } from "@clerk/nextjs";
 import Link from "next/link";
 
 export default function SignInPage() {
   return (
     <div className="min-h-screen bg-background flex flex-col">
-      {/* Minimal Header */}
       <header className="p-8 flex justify-between items-center absolute top-0 w-full z-10">
         <Link href="/" className="text-2xl font-bold font-display text-on-background tracking-tight">
           The Modern Hearth
@@ -32,31 +30,51 @@ export default function SignInPage() {
             </div>
           </div>
 
-          {/* Right Side - Clerk Auth */}
+          {/* Right Side - Static Form UI */}
           <div className="w-full md:w-1/2 flex items-center justify-center p-8 lg:p-16 bg-surface-lowest relative">
-            {/* The Adinkra watermark background from your design */}
             <div className="absolute inset-0 opacity-[0.03] bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] pointer-events-none"></div>
             
             <div className="w-full max-w-md relative z-10">
-              <SignIn 
-                appearance={{
-                  elements: {
-                    rootBox: "w-full",
-                    card: "bg-transparent shadow-none p-0",
-                    headerTitle: "font-display text-4xl font-black text-[#28180d]",
-                    headerSubtitle: "font-body text-[#28180d]/70 text-base mt-2",
-                    formButtonPrimary: "bg-[#39614e] hover:bg-[#517966] text-white font-display font-bold py-3 rounded-xl transition-all shadow-lg shadow-[#39614e]/20",
-                    formFieldLabel: "font-body font-bold text-[#28180d] mb-1",
-                    formFieldInput: "bg-[#fff1ea] border-none rounded-xl px-4 py-3 text-[#28180d] focus:ring-2 focus:ring-[#39614e] font-body",
-                    footerActionLink: "text-[#be4f00] font-bold hover:text-[#973d00]",
-                    dividerLine: "bg-[#dfc0b7]/30",
-                    dividerText: "text-[#28180d]/60 font-body text-xs",
-                    socialButtonsBlockButton: "border-[#dfc0b7]/50 hover:bg-[#ffeade] text-[#28180d] font-bold font-body py-3 rounded-xl transition-colors",
-                    socialButtonsBlockButtonText: "font-bold",
-                    formFieldAction: "text-[#973d00] hover:text-[#be4f00] font-bold font-body"
-                  }
-                }}
-              />
+              <h1 className="font-display text-4xl font-black text-on-background mb-2">Welcome Back</h1>
+              <p className="font-body text-on-surface mb-8">Continue your culinary journey with the finest ingredients.</p>
+
+              <form className="space-y-5">
+                <div>
+                  <label className="block font-body font-bold text-on-background mb-1 text-sm">Email Address</label>
+                  <input type="email" placeholder="name@heritage.com" className="w-full bg-surface-low border-none rounded-xl px-4 py-3 text-on-background focus:ring-2 focus:ring-primary font-body outline-none" />
+                </div>
+                <div>
+                  <div className="flex justify-between items-center mb-1">
+                     <label className="block font-body font-bold text-on-background text-sm">Password</label>
+                     <Link href="#" className="text-tertiary-container text-xs font-bold hover:text-tertiary transition-colors">Forgot Password?</Link>
+                  </div>
+                  <input type="password" placeholder="••••••••" className="w-full bg-surface-low border-none rounded-xl px-4 py-3 text-on-background focus:ring-2 focus:ring-primary font-body outline-none" />
+                </div>
+                
+                {/* Fake Submit - Routes directly to Account for demo purposes */}
+                <Link href="/account" className="w-full bg-primary hover:bg-primary-container text-white font-display font-bold py-3.5 rounded-xl transition-all shadow-lg shadow-primary/20 flex justify-center items-center gap-2 mt-4 text-center">
+                  Sign In to The Hearth <span className="material-symbols-outlined text-[18px]">arrow_forward</span>
+                </Link>
+              </form>
+
+              <div className="mt-8 flex items-center gap-4">
+                <div className="grow h-px bg-outline-variant/30"></div>
+                <span className="text-on-surface text-xs font-body uppercase tracking-wider">Or continue with</span>
+                <div className="grow h-px bg-outline-variant/30"></div>
+              </div>
+
+              <div className="grid grid-cols-2 gap-4 mt-6">
+                <button className="border border-outline-variant/50 hover:bg-surface-low text-on-background font-bold font-body py-3 rounded-xl transition-colors flex justify-center items-center gap-2">
+                  <span className="material-symbols-outlined text-[20px]">g_mobiledata</span> Google
+                </button>
+                <button className="border border-outline-variant/50 hover:bg-surface-low text-on-background font-bold font-body py-3 rounded-xl transition-colors flex justify-center items-center gap-2">
+                  <span className="material-symbols-outlined text-[18px]">facebook</span> Facebook
+                </button>
+              </div>
+
+              <p className="text-center mt-8 font-body text-sm text-on-surface">
+                New to The Modern Hearth? <Link href="/sign-up" className="text-tertiary font-bold hover:text-tertiary-container transition-colors">Join the community</Link>
+              </p>
             </div>
           </div>
 

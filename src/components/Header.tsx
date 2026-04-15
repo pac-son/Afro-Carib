@@ -2,12 +2,9 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { UserButton, useAuth } from '@clerk/nextjs';
 
 export default function Header() {
   const pathname = usePathname();
-  
-  const { isSignedIn } = useAuth(); 
 
   const navLinks = [
     { name: 'Market', href: '/market' },
@@ -60,21 +57,11 @@ export default function Header() {
             <span className="absolute top-1 right-1 w-2 h-2 bg-tertiary rounded-full"></span>
           </button>
           
-          <div className="w-10 h-10 rounded-full flex items-center justify-center border border-outline-variant/30">
-            {/* 3. Replaced SignedIn/SignedOut components with a simple ternary operator */}
-            {isSignedIn ? (
-              <UserButton 
-                appearance={{
-                  elements: {
-                    userButtonAvatarBox: "w-9 h-9"
-                  }
-                }}
-              />
-            ) : (
-              <Link href="/sign-in" className="w-full h-full bg-surface-dim rounded-full flex items-center justify-center hover:bg-surface-variant transition-colors">
-                <span className="material-symbols-outlined text-on-surface">person</span>
-              </Link>
-            )}
+          {/* Static User Profile Placeholder for the UI Theme */}
+          <div className="w-10 h-10 rounded-full flex items-center justify-center border border-outline-variant/30 overflow-hidden">
+            <Link href="/sign-in" className="w-full h-full bg-surface-dim flex items-center justify-center hover:bg-surface-variant transition-colors">
+              <span className="material-symbols-outlined text-on-surface">person</span>
+            </Link>
           </div>
         </div>
 

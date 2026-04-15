@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Epilogue, Manrope } from "next/font/google";
-import { ClerkProvider } from '@clerk/nextjs';
 import "./globals.css";
 
 const epilogue = Epilogue({ 
@@ -26,7 +25,6 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <ClerkProvider>
       <html lang="en" className={`${epilogue.variable} ${manrope.variable}`}>
         <head>
           {/* Direct link ensures icons load before the page renders */}
@@ -36,6 +34,5 @@ export default function RootLayout({
           {children}
         </body>
       </html>
-    </ClerkProvider>
   );
 }

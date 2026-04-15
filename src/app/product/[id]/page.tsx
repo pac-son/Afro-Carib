@@ -2,39 +2,33 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import ProductCard from "@/components/ProductCard";
 import Link from "next/link";
-import { pool } from "@/lib/db";
-import { notFound } from "next/navigation";
 
-export default async function ProductDetailPage({ params }: { params: Promise<{ id: string }> }) {
-  // Await the params in Next.js 15+
-  const resolvedParams = await params;
-  const productId = resolvedParams.id;
-
-  // Fetch the specific product from NeonDB
-  const { rows } = await pool.query('SELECT * FROM products WHERE id = $1', [productId]);
+// Removed the async params requirement for the static theme
+export default function ProductDetailPage() {
   
-  if (rows.length === 0) {
-    notFound(); // Triggers the Next.js 404 page if UUID doesn't exist
-  }
-
-  const dbProduct = rows[0];
-
-  const { rows: dbPairings } = await pool.query(
-    'SELECT * FROM products WHERE id != $1 ORDER BY RANDOM() LIMIT 4',
-    [productId]
-  );
-
+  // Hardcoded product data
   const product = {
-    name: dbProduct.name,
-    description: dbProduct.description,
-    price: parseFloat(dbProduct.price),
-    weight: dbProduct.weight || "Standard",
-    stock: dbProduct.stock_status || "In Stock",
-    shipsFrom: dbProduct.ships_from || "Global HQ",
-    images: dbProduct.gallery_urls && dbProduct.gallery_urls.length > 0 
-      ? dbProduct.gallery_urls 
-      : [dbProduct.main_image_url] // Fallback to main image if gallery is empty
+    name: "Authentic Nigerian Gari (Ijebu)",
+    description: "Extra-fine, sharp, and perfectly fermented. The gold standard of Ijebu heritage, processed through generations of tradition.",
+    price: 14.50,
+    weight: "2kg Bag",
+    stock: "In Stock",
+    shipsFrom: "London, UK",
+    images: [
+      "https://lh3.googleusercontent.com/aida-public/AB6AXuAi0zarItdm3xEpWvHIKZwla1jz5uUgqSJ5Tz60ehbLOA4nbG4AZY-iFe2D9q4N7qRQeLhtk37sV7DbpHmKog5tz8RS8wmdqJfRFaH9LFsynUbvudnEwmKLdgPaekO99ouegq3Eoin8VYt_l7QZ2wUGbATxphklqbe_PIm1CL0IGdRTnXUfAlRBAGReZ-P0IpANu3QcNBj47d3bezY1ga_T1p-FlmL_ZEuGzv9p2W3lbPa7PzIGKUmI_ogBu7Wjbs6_x0f-NuQlmQ8W", 
+      "https://lh3.googleusercontent.com/aida-public/AB6AXuAQKweM5_i6w017DnI5kyCOojOaqULeA7GTIcaRKCrU5b60umc4s4aoN_2ev02VD7ot-yFo6IGxTfB9pGKtlRCK6eyhtesEpWZQWiIh1ZVfdoRlhbL917dpOpfjJZlFCFgbTbOqKblvapXEu6Yi3CFd_v7Ctct_F7N08s7Bq3l4uI0qySZYPIGTxGiX3ogZEZmABbzbcxlTzDQvbjLVKyCchFEvwu2Kl4JcNp_t8kYZnw2d6fvJjNW0IfmKsR2YaJyacziRAcqwUFDh", 
+      "https://lh3.googleusercontent.com/aida-public/AB6AXuDETzrEf26nuz131BB89O-WZOZQj5GVoHC9VUZ7MJ7j4AvG3qvX3pntuDiigcQrb5mNRuzgJaIb9_3fO0lVS_yU1S9jHWLAndKoHraOLn_u2y14ZXc82ZtMzpWTiKhyRWm_xbDmHx8ECbaoToSTSKHXO1UXzHwmktv6mnQ0dWC5tTkY2nYpBC-d9GtjbWQCb1P1HnrRKjRhR4PdQud-S-qZqgxHJM2yr0w7qr4GENrI_v3aESz--7Xc9iEIH39yv8svWXN2P2UJ-UtK", 
+      "https://lh3.googleusercontent.com/aida-public/AB6AXuCHP-0SOGoAiti8RjF3ys9B3fih6af6aCK4F1TQ-MiHQPfKOcOTSpIGB-N1aYYBaj_DpGRuQkDnpnY00v-ImFL6n2gcnyk11_txLBQFiERLJl0X-U1ugZsmYuLkPaAmR2bvNsVb9N2ms1YxiyuRf999Hebne9jWNvACjhTN_g4JJtPx6Halu0QYF8W8hCnMiFxKW6Q6nat0YBygFtX6X03Hv8t8Bh7ZcTbSzi4uiyl2mlLhk4fEXRZ4bu963HQssh-Zpv23eqLQFZwI", 
+    ]
   };
+
+  // Hardcoded pairings
+  const staticPairings = [
+    { id: "101", name: "Zomi Palm Oil", description: "Traditional Pressing", price: 8.50, imageUrl: "https://lh3.googleusercontent.com/aida-public/AB6AXuDETzrEf26nuz131BB89O-WZOZQj5GVoHC9VUZ7MJ7j4AvG3qvX3pntuDiigcQrb5mNRuzgJaIb9_3fO0lVS_yU1S9jHWLAndKoHraOLn_u2y14ZXc82ZtMzpWTiKhyRWm_xbDmHx8ECbaoToSTSKHXO1UXzHwmktv6mnQ0dWC5tTkY2nYpBC-d9GtjbWQCb1P1HnrRKjRhR4PdQud-S-qZqgxHJM2yr0w7qr4GENrI_v3aESz--7Xc9iEIH39yv8svWXN2P2UJ-UtK" },
+    { id: "102", name: "Snack Mix (Nut & Coconut)", description: "Roasted Selection", price: 5.00, imageUrl: "https://lh3.googleusercontent.com/aida-public/AB6AXuAPCJE5xcZs9Erqdz9dWdeqWouommwn5acEthOky2R1MZncPKNqQZvS3fR8xzXmYiX5DrdG54T1aogPJotEVjJeGpQCmDNWerkd0YI2N0ecRzs3WBmIgB90xfP3o1Qge-MoMOR2Tw7sMPlSHyujFWzS39kVm24iEwQkD5Jb8SNyNjKjvvqloK15j_cec6RhUC1A5PjtJKIyno-IX82qh5ajKEaZ7_NIaGPstfXSi__ay_MreeqHRJXaYCQ1Gym7xLzpImbX9Ej0azy2" },
+    { id: "103", name: "Smoked Catfish Fillets", description: "Wood-fired curing", price: 12.00, imageUrl: "https://lh3.googleusercontent.com/aida-public/AB6AXuBkSGeoGCZFsvFnkfeTLeNA33ouXNo1WiGo_fXJBw46a7BqfwT7D7D_e55TnDueZzqqvOHv-py7bHUkORT8L0K9hvWtATwxlsIkCyYX2CNKKR0CJrpMPtrUcVskuj-rC9GvsA-4_yUlJaQQUd-zFchDmrfDUQyMzTREWfAkg8JB2fhdx2jJq5jhW4Z1plNV8l6VigyKSSy0TXi_lb6AcO776N77VYdF0x6ZFeriZIAPvMFzarMt2CzRrSnf1B8zOaH6vaaGJCOquU-t" },
+    { id: "104", name: "Fresh Ata Rodo (1lb)", description: "Scotch Bonnet", price: 3.50, imageUrl: "https://lh3.googleusercontent.com/aida-public/AB6AXuCeC5LFmSbhqKiolNwn84Zi24pXn2LA0WsNAMyyOLL-vNtJezdgOHybvr8NSVB81wRSs0RuIZBJBXx-McjEJQ9q4d4nfzDbaw0xVlGBOqP-RbnlcWdqhqulIdctVHBxout-9dsO90O4taT2EQRudP52x32oUzfKnP-69lyokOcYNLij2ysrzkmOdbTeXZtMuCb_ZhoAbWeyFqZKAXm_XNuwfMX0FxHsQkv7ROeVO2V5sstQi5wBGcWMjq0AyAaeFdTJk2GP9pr_FdSX" }
+  ];
 
   return (
     <div className="flex flex-col min-h-screen bg-background text-on-background">
@@ -156,32 +150,20 @@ export default async function ProductDetailPage({ params }: { params: Promise<{ 
              </div>
           </div>
 
-          {/* Perfect Pairings */}
-          <div className="mb-24">
-            <div className="flex justify-between items-end mb-8 border-b ghost-border-b pb-4">
-              <div>
-                <h3 className="text-3xl font-display font-black">Perfect Pairings</h3>
-                <p className="font-body text-on-surface mt-2">Complete your heritage pantry with these curated essentials.</p>
-              </div>
-              <Link href="/market" className="font-body text-sm font-bold flex items-center gap-1 group hover:text-primary transition-colors">
-                View Market <span className="material-symbols-outlined text-[18px] group-hover:translate-x-1 transition-transform">arrow_right_alt</span>
-              </Link>
-            </div>
-            
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-               {dbPairings.map((p) => (
+          {/* Update your Perfect Pairings map to use the static array: */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+               {staticPairings.map((p) => (
                  <ProductCard 
                    key={p.id}
                    id={p.id} 
                    name={p.name} 
-                   description={p.description || "Curated Heritage Selection"} 
-                   price={parseFloat(p.price)} 
-                   imageUrl={p.main_image_url} 
-                   tag={p.tag_label ? { label: p.tag_label, type: p.tag_type as any } : null}
+                   description={p.description} 
+                   price={p.price} 
+                   imageUrl={p.imageUrl} 
                  />
                ))}
             </div>
-          </div>
+        
 
         </div>
       </main>
