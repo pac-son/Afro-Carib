@@ -43,7 +43,7 @@ export default function Footer() {
         </div>
       </div>
       <div className="px-12 py-8 border-t border-[#dfc0b7]/20 flex flex-col md:flex-row justify-between items-center gap-4">
-        <p className="text-[#28180d]/60 dark:text-surface-low/60 text-sm">© 2024 The Modern Hearth. Curated Heritage Grains & Spices.</p>
+        <p className="text-[#28180d]/60 dark:text-surface-low/60 text-sm">© 2026 The Modern Hearth. Curated Heritage Grains & Spices.</p>
         <div className="flex gap-6 text-xs font-bold text-on-background/40">
           <span>MASTERCARD</span>
           <span>VISA</span>
